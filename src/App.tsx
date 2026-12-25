@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Metronome, type PatternId } from "./features/metronome/Metronome";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -14,7 +14,7 @@ const STORAGE = {
 const ALL_PATTERNS: PatternId[] = ["quarter", "eighth", "triplet", "dotted-eighth", "fives"];
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => localStorage.getItem(STORAGE.room) ?? "default");
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [pattern, setPattern] = useState<PatternId>(() => {
     const v = localStorage.getItem(STORAGE.pattern);
     return ALL_PATTERNS.includes(v as PatternId) ? (v as PatternId) : "quarter";
